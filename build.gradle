@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.questmultistream'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.questmultistream"
+        // 29 covers Quest 2 / 3 / 3S Android bases.
+        minSdk 29
+        // Deliberately not bumped to 34: avoids Android 14's stricter one-shot
+        // MediaProjection consent behavior, which this app's "request 3 times"
+        // flow does not need and which can complicate re-use during testing.
+        targetSdk 32
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+
+    // RTMP encode/publish library (formerly "rtmp-rtsp-stream-client-java").
+    // Pinned to an older, well-documented release for API stability --
+    // see the README if Android Studio can't resolve RtmpDisplay / ConnectCheckerRtmp.
+    implementation 'com.github.pedroSG94.RootEncoder:library:2.4.4'
+}

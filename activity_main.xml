@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quest Live"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter each platform's RTMP server + stream key, then go live individually or all at once."
+            android:textSize="13sp"
+            android:layout_marginBottom="16dp" />
+
+        <CheckBox
+            android:id="@+id/chkInternalAudio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Capture in-headset audio (game/app sound) instead of mic" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Overlay text (shown burned into the video, editable live)"
+            android:textSize="13sp"
+            android:layout_marginTop="12dp" />
+        <EditText
+            android:id="@+id/edtOverlayText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="e.g. Live now!"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnGoLiveAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Go Live: All 3" />
+
+        <Button
+            android:id="@+id/btnStopAll"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="Stop All" />
+
+        <!-- Twitch -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Twitch" android:textStyle="bold" android:layout_marginTop="8dp" />
+        <EditText android:id="@+id/edtTwitchServer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Server URL"
+            android:text="rtmp://live.twitch.tv/app" />
+        <EditText android:id="@+id/edtTwitchKey" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Stream key" />
+        <Button android:id="@+id/btnTwitch" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Go Live: Twitch" />
+        <TextView android:id="@+id/txtTwitchStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Offline"
+            android:layout_marginBottom="16dp" />
+
+        <!-- YouTube -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="YouTube" android:textStyle="bold" />
+        <EditText android:id="@+id/edtYoutubeServer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Server URL"
+            android:text="rtmp://a.rtmp.youtube.com/live2" />
+        <EditText android:id="@+id/edtYoutubeKey" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Stream key" />
+        <Button android:id="@+id/btnYoutube" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Go Live: YouTube" />
+        <TextView android:id="@+id/txtYoutubeStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Offline"
+            android:layout_marginBottom="16dp" />
+
+        <!-- TikTok -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="TikTok" android:textStyle="bold" />
+        <EditText android:id="@+id/edtTiktokServer" android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Server URL (from TikTok LIVE Studio -- no stable default)" />
+        <EditText android:id="@+id/edtTiktokKey" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Stream key" />
+        <Button android:id="@+id/btnTiktok" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Go Live: TikTok" />
+        <TextView android:id="@+id/txtTiktokStatus" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Offline" />
+
+    </LinearLayout>
+</ScrollView>
