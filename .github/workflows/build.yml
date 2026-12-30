@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,5 +16,6 @@ jobs:
           cd "$(dirname "$(find . -path '*/app/build.gradle' | head -n 1)")/.."
           gradle :app:assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/QuestLive.apk"
-      - uses: actions/upload-artifact@v4
-        with: {name: QuestLive-apk, path: QuestLive.apk}
+      - run: gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" QuestLive.apk --title QuestLive --notes ""
+        env:
+          GH_TOKEN: ${{ github.token }}
